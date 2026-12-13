@@ -1,0 +1,9 @@
+FROM zeno-test-runner:1.64.0
+USER root
+WORKDIR /tmp/demo-cache
+COPY pom.xml ./
+COPY src ./src
+RUN mvn --batch-mode verify \
+    && chmod -R a+rwX /opt/m2 \
+    && rm -rf /tmp/demo-cache
+WORKDIR /workspace
