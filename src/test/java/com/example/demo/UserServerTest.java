@@ -2,7 +2,6 @@ package com.example.demo;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -58,6 +57,7 @@ class UserServerTest {
         assertEquals(200, updated.statusCode());
         assertTrue(updated.body().contains("name=Anita"));
         assertEquals(400, request("PATCH", "/users/1", "email=").statusCode());
+        assertTrue(request("GET", "/users/1", null).body().contains("email=new@example.com"));
     }
 
     @Test
@@ -69,7 +69,6 @@ class UserServerTest {
         assertTrue(request("GET", "/users/1", null).body().contains("email=anita@example.com"));
     }
 
-    @Disabled("Enable when fixing the intentionally broken partial update")
     @Test
     void partialUpdateKeepsExistingEmail() throws Exception {
         request("POST", "/users", "name=Anita&email=anita%40example.com");
