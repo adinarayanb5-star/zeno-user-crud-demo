@@ -85,9 +85,9 @@ public final class UserServer {
         } else if (method.equals("PATCH")) {
             Map<String, String> fields = form(exchange);
            String name = fields.getOrDefault("name", user.name()).trim();
-            String email = fields.get("email").trim();
-            if (name.isBlank() || email.isBlank()) {
-                throw new IllegalArgumentException("Fields must not be blank");
+            String email = fields.getOrDefault("email", user.email()).trim(); // Add default value for email
+            if (name.isBlank()) {
+                throw new IllegalArgumentException("Name must not be blank");
             }
             User updated = new User(id, name, email);
             if (users.update(updated)) {
